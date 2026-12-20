@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0806">
+<title>EMMANUEL | Le coffret des Veilleurs</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0907'/%3E%3Cpath d='M12 30a20 20 0 0 1 40 0v4H12z' fill='%23c9962e'/%3E%3Crect x='10' y='32' width='44' height='20' rx='3' fill='%23e8c26a'/%3E%3Crect x='10' y='32' width='44' height='4' fill='%23a97a1e'/%3E%3Ccircle cx='32' cy='42' r='4' fill='%230d0907'/%3E%3Crect x='30.8' y='42' width='2.4' height='7' rx='1' fill='%230d0907'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--gold:#e8c26a;--gold2:#c9962e;--ink:#f1e6d2;--muted:#a99a80}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:20px;background:#0b0806;color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif}
+/* décor : étagères sombres, lueur de lampe, poussière */
+.bg{position:fixed;inset:0;background:
+ radial-gradient(ellipse 60% 50% at 50% 38%,#3a2a14aa 0%,transparent 70%),
+ repeating-linear-gradient(90deg,#1a120b 0 70px,#120c07 70px 74px),
+ linear-gradient(#0b0806,#120c07);opacity:.95}
+.bg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 25%,#050302 85%)}
+.dust{position:fixed;inset:0;pointer-events:none}
+.dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#e8c26acc;opacity:0;animation:fl 9s linear infinite}
+@keyframes fl{0%{transform:translateY(20px);opacity:0}15%{opacity:.7}100%{transform:translateY(-120px) translateX(18px);opacity:0}}
+main{position:relative;z-index:2;width:100%;max-width:400px;text-align:center;padding:34px 26px 28px;border-radius:20px;background:#0c0907d9;border:1px solid #6c604588;box-shadow:0 30px 90px #000c,inset 0 1px 0 #ffffff12;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kicker{font:500 11px 'DM Mono',monospace;letter-spacing:.22em;color:var(--gold2)}
+.chest{width:132px;margin:16px auto 8px;filter:drop-shadow(0 0 26px #c9962e66)}
+.chest .glow{animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+h1{margin:6px 0 4px;font:600 30px/1.15 'Playfair Display',Georgia,serif;letter-spacing:.06em;color:var(--gold)}
+h1 small{display:block;font:400 17px 'Playfair Display',Georgia,serif;letter-spacing:.02em;color:var(--ink);margin-top:4px}
+p{margin:12px 0 20px;color:var(--muted);font-size:15px}
+form{display:flex;flex-direction:column;gap:12px}
+input{font:inherit;font-size:19px;text-align:center;letter-spacing:.14em;padding:14px;border-radius:12px;border:1px solid #6c604599;background:#15100bcc;color:var(--ink);outline:none;transition:.2s}
+input::placeholder{letter-spacing:.02em;color:#7d705a}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e8c26a30}
+button{font:600 16px 'DM Sans',sans-serif;padding:14px;border-radius:12px;border:1px solid #f0d58f;background:linear-gradient(#e0bf6c,#b8944a);color:#1b150a;cursor:pointer;box-shadow:0 6px 22px #c9a85a44;transition:.2s}
+button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+#msg{min-height:22px;margin-top:14px;font-size:14px}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.open main{animation:out .8s ease forwards}
+@keyframes out{to{opacity:0;transform:scale(1.06)}}
+.foot{margin-top:18px;font:500 10.5px 'DM Mono',monospace;letter-spacing:.16em;color:#7d705a}
+@media (max-width:420px){h1{font-size:26px}main{padding:28px 20px 24px}}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="dust" id="dust"></div>
+<main id="box">
+  <div class="kicker">CERCLE DES VEILLEURS · 24 DÉCEMBRE</div>
+  <svg class="chest" viewBox="0 0 120 100" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d58f"/><stop offset="1" stop-color="#b8883a"/></linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3b1d"/><stop offset="1" stop-color="#2d1c0d"/></linearGradient></defs>
+    <ellipse class="glow" cx="60" cy="92" rx="48" ry="6" fill="#c9962e" opacity=".5"/>
+    <path d="M14 46a46 40 0 0 1 92 0v6H14z" fill="url(#w)" stroke="#c9962e" stroke-width="2"/>
+    <rect x="12" y="50" width="96" height="40" rx="4" fill="url(#w)" stroke="#c9962e" stroke-width="2"/>
+    <rect x="12" y="50" width="96" height="7" fill="url(#g)"/>
+    <rect x="30" y="38" width="6" height="52" fill="url(#g)" opacity=".85"/><rect x="84" y="38" width="6" height="52" fill="url(#g)" opacity=".85"/>
+    <rect x="48" y="54" width="24" height="26" rx="4" fill="url(#g)"/>
+    <circle cx="60" cy="64" r="4.5" fill="#1a110a"/><rect x="58.4" y="64" width="3.2" height="10" rx="1.4" fill="#1a110a"/>
+  </svg>
+  <h1>EMMANUEL<small>Le coffret des Veilleurs</small></h1>
+  <p>Le coffret est scellé. Entre le mot de passe pour l’ouvrir.</p>
+  <form id="f">
+    <input id="pw" type="password" placeholder="Mot de passe" autocomplete="off" autocapitalize="none" autofocus>
+    <button id="go" type="submit">Ouvrir le coffret</button>
+  </form>
+  <div id="msg" role="status"></div>
+  <div class="foot">R. CANO</div>
+</main>
+<script>
+const d0=document.getElementById('dust');
+for(let i=0;i<26;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=(40+Math.random()*55)+'%';s.style.animationDelay=(Math.random()*9)+'s';s.style.animationDuration=(7+Math.random()*6)+'s';d0.append(s)}
+const msg=document.getElementById('msg'),go=document.getElementById('go'),box=document.getElementById('box');
+const ICON=document.querySelector('link[rel=icon]').outerHTML;
+let enc=null;
+async function load(){
+  if(enc)return enc;
+  const r=await fetch('emmanuel.enc?v='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('fichier');
+  enc=new Uint8Array(await r.arrayBuffer());return enc;
+}
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const pw=document.getElementById('pw').value;
+  if(!pw)return;
+  go.disabled=true;msg.style.color='#a99a80';msg.textContent='Le coffret s’ouvre…';
+  try{
+    const d=await load();
+    const salt=d.slice(0,16),iv=d.slice(16,28),ct=d.slice(28);
+    const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+    const buf=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct);
+    let html=new TextDecoder().decode(buf);
+    if(!/rel=["']?icon/.test(html))html=html.replace(/<head[^>]*>/i,m=>m+ICON);
+    document.body.classList.add('open');
+    setTimeout(()=>{document.open();document.write(html);document.close()},550);
+  }catch(err){
+    msg.style.color='#e58a7a';
+    msg.textContent=(err&&err.message==='fichier')?'Fichier introuvable, réessaie plus tard.':'Ce n’est pas le bon mot de passe.';
+    box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+    go.disabled=false;
+  }
+});
+</script>
+</body>
+</html>
