@@ -37,7 +37,7 @@ const msg=document.getElementById('msg'),go=document.getElementById('go');
 let enc=null;
 async function load(){
   if(enc)return enc;
-  const r=await fetch('emmanuel.enc',{cache:'no-cache'});
+  const r=await fetch('emmanuel.enc?v='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw new Error('fichier');
   enc=new Uint8Array(await r.arrayBuffer());return enc;
 }
